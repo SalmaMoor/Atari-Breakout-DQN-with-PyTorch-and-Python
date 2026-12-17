@@ -1,0 +1,6 @@
+torch
+gymnasium>=1.0
+ale-py>=0.10
+stable-baselines3[extra]>=2.4
+opencv-python
+tensorboard
