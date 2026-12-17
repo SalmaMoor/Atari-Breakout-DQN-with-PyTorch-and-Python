@@ -1,19 +1,13 @@
-# Atari Breakout with DQN
+# Atari Breakout DQN with Python and PyTorch
 
-A course-derived reinforcement learning project that trains a visual Deep Q-Network agent to play Atari Breakout using Stable Baselines3.
+A course-derived visual reinforcement learning project using Stable Baselines3's PyTorch DQN implementation to train and evaluate an Atari Breakout agent. OpenCV supports the Atari image preprocessing pipeline.
 
 ## Features
 
-- ALE Breakout environment with Atari preprocessing and four-frame stacking
-- DQN training with experience replay and target-network updates
+- ALE Breakout with Atari preprocessing and four-frame stacking
+- DQN experience replay and target-network updates
 - Periodic evaluation and best-model checkpointing
 - TensorBoard logging and deterministic evaluation
-
-## Demo
-
-[Watch the original course-run demonstration](docs/breakout-demo.mp4)
-
-The original report described a 10-million-step run and a highest observed game score of 54. This was an individual game score. The revised scripts use updated environment settings and require a fresh run to establish performance.
 
 ## Setup
 
@@ -23,20 +17,18 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. For a specific CUDA build, follow the [PyTorch installation guide](https://pytorch.org/get-started/locally/).
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. For a specific GPU build, follow the [PyTorch installation guide](https://pytorch.org/get-started/locally/).
 
 Atari requires a working Arcade Learning Environment installation and access to the Breakout ROM. See the [ALE installation guide](https://ale.farama.org/getting-started/) and applicable ROM terms.
 
 ## Train
-
-Run from the repository root.
 
 ```bash
 python -m breakout.train --steps 1000000 --seed 42
 tensorboard --logdir outputs/breakout/tensorboard
 ```
 
-Training may require substantial time and several GB of RAM for the replay buffer. With the default configuration, gradient updates begin after 10,000 steps. Checkpoints and evaluation logs are saved under `outputs/breakout/`.
+Training can require substantial time and several GB of RAM for the replay buffer. With the default configuration, gradient updates begin after 10,000 steps. Checkpoints and evaluation logs are saved under `outputs/breakout/`.
 
 ## Evaluate
 
@@ -45,15 +37,35 @@ python -m breakout.evaluate --model outputs/breakout/best_model.zip --episodes 1
 python -m breakout.evaluate --model outputs/breakout/best_model.zip --episodes 1 --render
 ```
 
-Rendering requires a graphical display. Evaluation uses full episodes and unclipped rewards. The environment uses ALE v5 with base frame skipping disabled, followed by Stable Baselines3 preprocessing and frame stacking.
+Rendering requires a graphical display. The current scripts use ALE v5 with base frame skipping disabled, followed by Stable Baselines3 preprocessing and frame stacking.
+
+## Original course results
+
+These figures and the video come from the original course run. The report describes 10 million training steps and a highest observed individual game score of 54. The revised scripts use updated environment settings, so these plots are historical results and do not measure the revised implementation.
+
+### Training loss
+
+![Training loss](docs/training-loss.png)
+
+### Evaluation mean reward
+
+![Evaluation mean reward](docs/evaluation-mean-reward.png)
+
+### Rollout metrics
+
+![Rollout metrics](docs/rollout-metrics.png)
+
+### Gameplay
+
+[Watch the original gameplay demonstration](docs/breakout-demo.mp4)
 
 ## Structure
 
 ```text
-breakout/env.py       Environment setup
+breakout/env.py       Atari environment setup
 breakout/train.py     DQN training and evaluation callback
 breakout/evaluate.py  Saved-model evaluation
-docs/breakout-demo.mp4  Original course demonstration
+docs/                Original plots and demonstration
 ```
 
 ## Attribution and sharing
