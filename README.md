@@ -1,5 +1,9 @@
 # Atari Breakout DQN with Python and PyTorch
 
+![Atari Breakout Gameplay](docs/breakout-gameplay.gif)
+
+Visual reinforcement learning agent using PyTorch and Stable Baselines3.
+
 A course-derived visual reinforcement learning project using Stable Baselines3's PyTorch DQN implementation to train and evaluate an Atari Breakout agent. OpenCV supports the Atari image preprocessing pipeline.
 
 ## Features
